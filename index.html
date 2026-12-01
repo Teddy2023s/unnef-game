@@ -1,0 +1,124 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UNNEF Winter</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:20px 14px 35px;background:radial-gradient(ellipse at 50% 45%,#174e9c 0%,#0a2858 48%,#04132f 100%);color:#fff;font-family:Arial,sans-serif;text-align:center;overflow-x:hidden}
+.logo{font-size:43px;font-weight:900;letter-spacing:5px;color:#e6f8ff;text-shadow:0 0 10px #6acfff,0 0 30px #168bff;margin:12px 0 8px}
+.subtitle{font-size:13px;letter-spacing:3px;color:#a9dfff}
+.balance{font-size:27px;font-weight:bold;margin:25px 0 12px;text-shadow:0 0 12px #5bbcff}
+.tap-info{font-size:20px;color:#d8f4ff;margin:12px}
+.globe{position:relative;width:290px;height:290px;max-width:82vw;max-height:82vw;margin:20px auto 22px;border-radius:50%;border:5px solid #bcecff;background:radial-gradient(circle at 32% 22%,#b9ecff 0%,#5ba9f0 13%,#1763b7 42%,#092b68 78%,#041b48 100%);box-shadow:0 0 18px #6acfff,0 0 45px #168bff,inset 0 0 28px #d5f5ff;overflow:hidden;cursor:pointer;user-select:none;transition:transform .12s}
+.globe:active{transform:scale(.96)}
+.globe:before{content:"";position:absolute;top:8%;left:13%;width:35%;height:15%;border-radius:50%;background:#fff;filter:blur(15px);opacity:.65;transform:rotate(-35deg)}
+.globe:after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid #e8fbff;pointer-events:none}
+.letter{position:absolute;z-index:2;top:27%;left:0;width:100%;font-size:142px;font-weight:900;line-height:1;color:#e4f8ff;text-shadow:0 0 8px white,0 0 22px #70d7ff,0 0 38px #248fff;transform:scaleX(1.05)}
+.tree{position:absolute;z-index:2;bottom:17%;font-size:53px;filter:drop-shadow(0 0 7px #9edfff)}
+.tree.left{left:8%}
+.tree.right{right:8%}
+.snow{position:absolute;z-index:3;color:white;text-shadow:0 0 8px #fff;animation:fall 4s linear infinite}
+.s1{left:18%;top:-10%;font-size:23px}
+.s2{left:70%;top:-15%;font-size:18px;animation-delay:1s}
+.s3{left:45%;top:-20%;font-size:15px;animation-delay:2s}
+.s4{left:83%;top:-10%;font-size:22px;animation-delay:2.5s}
+.s5{left:30%;top:-15%;font-size:17px;animation-delay:1.5s}
+@keyframes fall{0%{transform:translateY(0) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(330px) rotate(220deg);opacity:0}}
+.snow-ground{position:absolute;z-index:1;bottom:-7%;left:-5%;width:110%;height:27%;border-radius:50% 50% 0 0;background:linear-gradient(#eafaff,#9edaff 55%,#4c9cda);box-shadow:0 -5px 20px #c6f2ff}
+.base{width:230px;height:22px;margin:-22px auto 25px;border-radius:50%;background:#83d9ff;box-shadow:0 0 25px #55caff}
+.energy{max-width:370px;margin:0 auto 22px;padding:14px 17px;background:#0b2455;border:1px solid #58bdff;border-radius:18px;box-shadow:0 0 15px #146ac0}
+.energy-title{font-size:18px;font-weight:bold}
+.bar{height:13px;background:#06152f;border-radius:20px;margin-top:10px;overflow:hidden}
+.fill{height:100%;width:100%;background:linear-gradient(90deg,#13cfff,#a5f3ff);box-shadow:0 0 12px #29caff;transition:width .2s}
+.upgrade{max-width:370px;margin:12px auto;padding:16px;background:linear-gradient(135deg,#153e83,#0b2454);border:1px solid #5abaff;border-radius:17px;box-shadow:0 0 13px #124d91}
+.upgrade h3{margin:0 0 8px;color:#d9f5ff}
+button{border:0;border-radius:12px;padding:11px 20px;background:linear-gradient(135deg,#a9eaff,#398fff);color:#06234d;font-size:15px;font-weight:bold;cursor:pointer}
+.hint{font-size:13px;color:#b7ddff;margin-top:24px}
+</style>
+</head>
+<body>
+<div class="logo">UNNEF</div>
+<div class="subtitle">WINTER EDITION ❄</div>
+<div class="balance">🪙 <span id="score">0</span></div>
+<div class="tap-info" id="gain">Нажимай на снежный шар!</div>
+
+<div class="globe" id="globe">
+<div class="letter">N</div>
+<div class="tree left">🌲</div>
+<div class="tree right">🌲</div>
+<div class="snow-ground"></div>
+<span class="snow s1">❄</span>
+<span class="snow s2">❅</span>
+<span class="snow s3">❄</span>
+<span class="snow s4">❅</span>
+<span class="snow s5">❄</span>
+</div>
+<div class="base"></div>
+
+<div class="energy">
+<div class="energy-title">⚡ Энергия: <span id="energy">100</span>/100</div>
+<div class="bar"><div class="fill" id="fill"></div></div>
+</div>
+
+<div class="upgrade">
+<h3>💪 Сила тапа</h3>
+<p>Уровень: <span id="level">1</span></p>
+<button onclick="upgrade()">Улучшить за <span id="price">100</span> очков</button>
+</div>
+
+<div class="hint">❄ Добро пожаловать в зимний мир UNNEF ❄</div>
+
+<script>
+let score=0;
+let energy=100;
+let level=1;
+let price=100;
+
+const el=id=>document.getElementById(id);
+
+function refresh(){
+el("score").textContent=score;
+el("energy").textContent=energy;
+el("fill").style.width=energy+"%";
+el("level").textContent=level;
+el("price").textContent=price;
+}
+
+el("globe").addEventListener("click",()=>{
+if(energy<=0){
+el("gain").textContent="Энергия закончилась! Подожди восстановления ❄";
+return;
+}
+let reward=level;
+score+=reward;
+energy--;
+el("gain").textContent="+"+reward+" очков за тап! ❄";
+refresh();
+});
+
+function upgrade(){
+if(score<price){
+el("gain").textContent="Недостаточно очков!";
+return;
+}
+score-=price;
+level++;
+price=Math.floor(price*1.7);
+el("gain").textContent="Улучшение куплено! ❄";
+refresh();
+}
+
+setInterval(()=>{
+if(energy<100){
+energy++;
+refresh();
+}
+},5000);
+
+refresh();
+</script>
+</body>
+</html>
